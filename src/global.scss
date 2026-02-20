@@ -27,11 +27,43 @@
 
 /**
  * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
+ * ----------------------------------------------------------------------------
  */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/* Premium Custom Variables */
+:root {
+	--ion-font-family: 'Inter', 'Roboto', 'Helvetica Neue', sans-serif;
+	
+	--ion-color-primary: #6c5ce7;
+	--ion-color-primary-rgb: 108, 92, 231;
+	--ion-color-primary-contrast: #ffffff;
+	--ion-color-primary-contrast-rgb: 255, 255, 255;
+	--ion-color-primary-shade: #5f51cb;
+	--ion-color-primary-tint: #7b6ce9;
+
+	--ion-color-secondary: #a29bfe;
+	--ion-color-secondary-rgb: 162, 155, 254;
+	
+	--ion-background-color: #f8f9fa;
+	--ion-item-background: #ffffff;
+}
+
+body {
+    font-family: var(--ion-font-family);
+}
+
+.premium-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    background: var(--ion-item-background);
+    overflow: hidden;
+}
+
+.premium-input {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --background: #f1f3f5;
+    --border-radius: 12px;
+    margin-bottom: 12px;
+}

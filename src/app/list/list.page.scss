@@ -1,0 +1,118 @@
+ion-toolbar {
+    --background: var(--ion-background-color);
+    --color: #2d3436;
+}
+
+ion-content {
+    --background: var(--ion-background-color);
+}
+
+.list-container {
+    padding: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 60px;
+    text-align: center;
+
+    .icon-bg {
+        width: 80px;
+        height: 80px;
+        background: rgba(108, 92, 231, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        color: var(--ion-color-primary);
+        font-size: 40px;
+    }
+
+    h3 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #2d3436;
+        margin-bottom: 8px;
+    }
+
+    p {
+        color: #b2bec3;
+    }
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    margin-bottom: 12px;
+    background: white;
+    transition: all 0.2s ease;
+
+    ion-checkbox {
+        --size: 24px;
+        --border-radius: 8px;
+        --checkbox-background-checked: var(--ion-color-primary);
+        --border-color-checked: var(--ion-color-primary);
+        margin-right: 16px;
+    }
+
+    .item-text {
+        flex: 1;
+        font-size: 16px;
+        color: #2d3436;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+    &.checked {
+        opacity: 0.6;
+
+        .item-text {
+            text-decoration: line-through;
+            color: #b2bec3;
+        }
+    }
+}
+
+ion-footer {
+    background: transparent;
+    padding: 10px 16px 20px;
+    /* iOS safe area handling is automatic usually but padding helps */
+
+    ion-toolbar {
+        --background: transparent;
+    }
+
+    .input-container {
+        max-width: 600px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        background: white;
+        border-radius: 30px;
+        padding: 6px 6px 6px 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+        ion-input {
+            font-size: 16px;
+            --padding-start: 0;
+            --background: transparent;
+        }
+
+        .add-btn {
+            --border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            margin: 0;
+            margin-left: 8px;
+            --padding-start: 0;
+            --padding-end: 0;
+        }
+    }
+}

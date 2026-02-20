@@ -1,20 +1,61 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="container">
+    <div class="header-section">
+      <div class="lang-toggle">
+        <button [class.active]="i18n.lang() === 'en'" (click)="i18n.setLang('en')">🇬🇧</button>
+        <button [class.active]="i18n.lang() === 'fr'" (click)="i18n.setLang('fr')">⚜️</button>
+      </div>
+      <h1>{{ 'home.title' | translate }}</h1>
+      <p>{{ 'home.subtitle' | translate }}</p>
+    </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <div class="actions-section">
+      <div class="premium-card action-card">
+        <div class="icon-container create">
+          <ion-icon name="add-circle-outline"></ion-icon>
+        </div>
+        <div class="text-content">
+          <h2>{{ 'home.createTitle' | translate }}</h2>
+          <p>{{ 'home.createSubtitle' | translate }}</p>
+          <div class="input-wrapper">
+            <ion-input [placeholder]="i18n.t('home.inputPlaceholder')" [(ngModel)]="newListName"
+              class="custom-input"></ion-input>
+            <ion-button fill="clear" (click)="createList()">
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+      <!-- Placeholder for "Join" if needed later, or recent lists -->
+      <div class="lists-section" *ngIf="lists$ | async as lists">
+        <h3 *ngIf="lists.length > 0">{{ 'home.existingLists' | translate }}</h3>
+        <div class="list-card" *ngFor="let list of lists" (click)="navigateToList(list.id)">
+          <div class="icon-container list-icon">
+            <ion-icon name="cart-outline"></ion-icon>
+          </div>
+          <div class="list-info" *ngIf="editingListId !== list.id">
+            <span class="list-name">{{ list.name || ('home.untitledList' | translate) }}</span>
+            <span class="list-date">{{ list.createdAt | date:'mediumDate' }}</span>
+          </div>
+          <div class="list-info editing" *ngIf="editingListId === list.id" (click)="$event.stopPropagation()">
+            <ion-input [(ngModel)]="editingListName" class="edit-input" autofocus></ion-input>
+          </div>
+          <div class="actions">
+            <ion-button fill="clear" *ngIf="editingListId !== list.id" (click)="startEditing(list, $event)">
+              <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="success" *ngIf="editingListId === list.id"
+              (click)="saveListName(list.id, $event)">
+              <ion-icon name="checkmark-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="danger" (click)="deleteList(list.id, $event)">
+              <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+            <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </ion-content>

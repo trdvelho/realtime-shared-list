@@ -1,27 +1,223 @@
-#container {
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding-top: 40px;
+}
+
+.header-section {
   text-align: center;
+  margin-bottom: 40px;
 
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  .lang-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+
+    button {
+      font-size: 24px;
+      background: none;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: all 0.2s ease;
+
+      &.active {
+        opacity: 1;
+        border-color: var(--ion-color-primary);
+        background: rgba(108, 92, 231, 0.08);
+      }
+
+      &:hover {
+        opacity: 0.85;
+      }
+    }
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2d3436;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 16px;
+    color: #636e72;
+    margin: 0;
+  }
 }
 
-#container strong {
+.action-card {
+  display: flex;
+  align-items: center;
+  padding: 24px;
+  background: white;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 20px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  .icon-container {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    font-size: 24px;
+
+    &.create {
+      background: rgba(108, 92, 231, 0.1);
+      color: var(--ion-color-primary);
+    }
+  }
+
+  .text-content {
+    flex: 1;
+
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: #2d3436;
+    }
+
+    margin: 0;
+  }
+
+  .input-wrapper {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+    background: #f1f2f6;
+    border-radius: 12px;
+    padding: 4px 8px;
+
+    .custom-input {
+      --padding-start: 8px;
+      --background: transparent;
+      font-size: 14px;
+    }
+
+    ion-button {
+      --padding-start: 8px;
+      --padding-end: 8px;
+      margin: 0;
+      height: 36px;
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+.arrow {
+  color: #b2bec3;
   font-size: 20px;
-  line-height: 26px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+.lists-section {
+  margin-top: 20px;
 
-  color: #8c8c8c;
-
-  margin: 0;
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #636e72;
+    margin-bottom: 16px;
+    padding-left: 4px;
+  }
 }
 
-#container a {
-  text-decoration: none;
+.list-card {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.05);
+  }
+
+  &:active {
+    transform: translateY(0);
+    background: #fcfcfc;
+  }
+
+  .icon-container.list-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f1f2f6;
+    color: #2d3436;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    font-size: 20px;
+  }
+
+  .list-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    .list-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2d3436;
+      margin-bottom: 4px;
+    }
+
+    .list-date {
+      font-size: 13px;
+      color: #b2bec3;
+    }
+
+    &.editing {
+      justify-content: center;
+    }
+
+    .edit-input {
+      --padding-start: 8px;
+      --padding-end: 8px;
+      --background: #f1f2f6;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      max-height: 36px;
+    }
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0;
+
+    ion-button {
+      --padding-start: 6px;
+      --padding-end: 6px;
+      margin: 0;
+    }
+  }
 }

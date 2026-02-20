@@ -1,0 +1,52 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/home" color="dark"></ion-back-button>
+        </ion-buttons>
+        <ion-title>{{ groceryService.currentList()?.name || ('list.defaultTitle' | translate) }}</ion-title>
+        <ion-buttons slot="end">
+            <ion-button (click)="shareList()" color="primary">
+                <ion-icon slot="icon-only" name="share-outline"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+    <ion-progress-bar *ngIf="groceryService.loading()" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <div class="list-container">
+
+        <div class="empty-state" *ngIf="groceryService.items().length === 0 && !groceryService.loading()">
+            <div class="icon-bg">
+                <ion-icon name="basket-outline"></ion-icon>
+            </div>
+            <h3>{{ 'list.emptyTitle' | translate }}</h3>
+            <p>{{ 'list.emptySubtitle' | translate }}</p>
+        </div>
+
+        <div class="items-list" *ngIf="groceryService.items().length > 0">
+            <div *ngFor="let item of groceryService.items()" class="list-item premium-card"
+                [class.checked]="item.checked">
+                <ion-checkbox slot="start" [checked]="item.checked" (ionChange)="toggleItem(item)"
+                    mode="ios"></ion-checkbox>
+                <span class="item-text" (click)="toggleItem(item)">{{ item.name }}</span>
+                <ion-button fill="clear" color="medium" (click)="deleteItem(item)">
+                    <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                </ion-button>
+            </div>
+        </div>
+
+    </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+    <ion-toolbar>
+        <div class="input-container">
+            <ion-input class="premium-input-box" [placeholder]="i18n.t('list.addPlaceholder')" [ngModel]="newItemName()"
+                (ngModelChange)="newItemName.set($event)" (keyup.enter)="addItem()"></ion-input>
+            <ion-button class="add-btn" (click)="addItem()" [disabled]="!newItemName()">
+                <ion-icon slot="icon-only" name="arrow-up-outline"></ion-icon>
+            </ion-button>
+        </div>
+    </ion-toolbar>
+</ion-footer>
